@@ -1,0 +1,100 @@
+{
+  "metadata": {
+    "name": "HireMatch Independent Human-Reviewed Evaluation Benchmark",
+    "version": "1.0.0",
+    "purpose": "Small independently reviewed sanity and ranking evaluation set (NOT used for training).",
+    "labeling_rubric": {
+      "2": "Good Fit — Direct alignment on core stack and role responsibilities",
+      "1": "Potential Fit — Meaningful adjacent or partial overlap requiring ramp-up",
+      "0": "No Fit — Different technical specialization or unrelated profession"
+    },
+    "caveat": "Scores reflect human technical domain judgment for ranking sanity checks, not hiring probability."
+  },
+  "resumes": [
+    {
+      "resume_id": "human_res_ml_backend",
+      "role_profile": "Backend & Applied NLP Engineer",
+      "text": "Senior Software Engineer with 5 years of experience building scalable backend APIs and NLP systems. Core stack: Python, FastAPI, Django, PyTorch, Hugging Face Transformers, Sentence Transformers, Scikit-learn, Pandas, NumPy, and spaCy. Designed semantic document search pipelines using all-MiniLM embeddings and vector similarity. Managed PostgreSQL and MongoDB databases, containerized services with Docker, automated CI/CD via GitHub Actions, and deployed microservices on AWS EC2 and S3 using Git."
+    },
+    {
+      "resume_id": "human_res_frontend_ts",
+      "role_profile": "Frontend & Full-Stack TypeScript Engineer",
+      "text": "Full-Stack Web Developer with 4 years of experience crafting accessible SaaS interfaces and Node.js services. Proficient in TypeScript, JavaScript, React, Next.js, Tailwind CSS, HTML5, CSS3, Node.js, and Express. Built REST API integrations backed by MongoDB and Redis, automated tests with Vitest, containerized frontends in Docker, and maintained GitHub Actions CI pipelines using Git."
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "human_job_01_python_nlp",
+      "title": "Applied NLP & Machine Learning Engineer",
+      "text": "Seeking an Applied NLP Engineer to fine-tune and serve transformer-based semantic retrieval models. Required skills: Python, PyTorch, NLP, Hugging Face Transformers, Sentence Transformers, Scikit-learn, FastAPI, Docker, and Git. Preferred: AWS, MongoDB, and spaCy."
+    },
+    {
+      "job_id": "human_job_02_python_backend",
+      "title": "Senior Python Backend Engineer",
+      "text": "We need a backend engineer to design high-throughput APIs and data pipelines. Requirements: Python, FastAPI, Django, PostgreSQL, REST API, Docker, and Git. Nice to have: MongoDB, AWS, and CI/CD with GitHub Actions."
+    },
+    {
+      "job_id": "human_job_03_fullstack_nextjs",
+      "title": "Full-Stack TypeScript / Next.js Engineer",
+      "text": "Join our product engineering team building modern web applications. Required: TypeScript, JavaScript, React, Next.js, Tailwind CSS, Node.js, Express, MongoDB, and Git. Bonus: Docker and CI/CD."
+    },
+    {
+      "job_id": "human_job_04_frontend_react",
+      "title": "Senior Frontend React Engineer",
+      "text": "Building responsive, accessible B2B dashboards. Must have: React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, REST API consumption, and Git. Preferred: Next.js and automated UI testing."
+    },
+    {
+      "job_id": "human_job_05_fullstack_py_react",
+      "title": "Full-Stack Engineer (Python + React)",
+      "text": "Cross-functional engineer working across React TypeScript frontends and FastAPI Python microservices. Required: Python, FastAPI, React, TypeScript, PostgreSQL or MongoDB, Docker, and Git."
+    },
+    {
+      "job_id": "human_job_06_mlops_cloud",
+      "title": "Cloud & MLOps Infrastructure Engineer",
+      "text": "Own deployment pipelines for ML inference clusters. Required: Docker, Kubernetes, AWS, Linux, CI/CD, Python, and Git. Preferred: PyTorch serving and Terraform."
+    },
+    {
+      "job_id": "human_job_07_java_spring",
+      "title": "Enterprise Java / Spring Boot Engineer",
+      "text": "Build core financial ledger services. Required: Java, Spring Boot, SQL, PostgreSQL, REST API, Docker, and Git. Preferred: Kubernetes."
+    },
+    {
+      "job_id": "human_job_08_dotnet_csharp",
+      "title": ".NET / C# Software Developer",
+      "text": "Maintain enterprise healthcare SaaS backend. Requirements: C#, .NET, ASP.NET Core, T-SQL, SQL Server, REST API, and Azure."
+    },
+    {
+      "job_id": "human_job_09_icu_nurse",
+      "title": "Registered Nurse - Intensive Care Unit",
+      "text": "Provide direct critical patient care in a 24-bed ICU. Requirements: Active RN license, BSN degree, ACLS/BLS certification, ventilator management, medication administration, and EHR clinical charting."
+    },
+    {
+      "job_id": "human_job_10_account_exec",
+      "title": "Enterprise SaaS Account Executive",
+      "text": "Drive net-new ARR across Fortune 1000 accounts. Requirements: 5+ years B2B enterprise software sales, quota attainment, pipeline forecasting in Salesforce CRM, executive negotiation, and outbound territory planning."
+    }
+  ],
+  "pairs": [
+    {"resume_id": "human_res_ml_backend", "job_id": "human_job_01_python_nlp", "graded_relevance": 2, "human_label": "Good Fit", "target_score_0_1": 0.90},
+    {"resume_id": "human_res_ml_backend", "job_id": "human_job_02_python_backend", "graded_relevance": 2, "human_label": "Good Fit", "target_score_0_1": 0.85},
+    {"resume_id": "human_res_ml_backend", "job_id": "human_job_05_fullstack_py_react", "graded_relevance": 1, "human_label": "Potential Fit", "target_score_0_1": 0.62},
+    {"resume_id": "human_res_ml_backend", "job_id": "human_job_06_mlops_cloud", "graded_relevance": 1, "human_label": "Potential Fit", "target_score_0_1": 0.60},
+    {"resume_id": "human_res_ml_backend", "job_id": "human_job_03_fullstack_nextjs", "graded_relevance": 0, "human_label": "No Fit", "target_score_0_1": 0.28},
+    {"resume_id": "human_res_ml_backend", "job_id": "human_job_04_frontend_react", "graded_relevance": 0, "human_label": "No Fit", "target_score_0_1": 0.22},
+    {"resume_id": "human_res_ml_backend", "job_id": "human_job_07_java_spring", "graded_relevance": 0, "human_label": "No Fit", "target_score_0_1": 0.30},
+    {"resume_id": "human_res_ml_backend", "job_id": "human_job_08_dotnet_csharp", "graded_relevance": 0, "human_label": "No Fit", "target_score_0_1": 0.24},
+    {"resume_id": "human_res_ml_backend", "job_id": "human_job_09_icu_nurse", "graded_relevance": 0, "human_label": "No Fit", "target_score_0_1": 0.08},
+    {"resume_id": "human_res_ml_backend", "job_id": "human_job_10_account_exec", "graded_relevance": 0, "human_label": "No Fit", "target_score_0_1": 0.12},
+
+    {"resume_id": "human_res_frontend_ts", "job_id": "human_job_03_fullstack_nextjs", "graded_relevance": 2, "human_label": "Good Fit", "target_score_0_1": 0.92},
+    {"resume_id": "human_res_frontend_ts", "job_id": "human_job_04_frontend_react", "graded_relevance": 2, "human_label": "Good Fit", "target_score_0_1": 0.88},
+    {"resume_id": "human_res_frontend_ts", "job_id": "human_job_05_fullstack_py_react", "graded_relevance": 1, "human_label": "Potential Fit", "target_score_0_1": 0.64},
+    {"resume_id": "human_res_frontend_ts", "job_id": "human_job_02_python_backend", "graded_relevance": 1, "human_label": "Potential Fit", "target_score_0_1": 0.44},
+    {"resume_id": "human_res_frontend_ts", "job_id": "human_job_01_python_nlp", "graded_relevance": 0, "human_label": "No Fit", "target_score_0_1": 0.25},
+    {"resume_id": "human_res_frontend_ts", "job_id": "human_job_06_mlops_cloud", "graded_relevance": 0, "human_label": "No Fit", "target_score_0_1": 0.28},
+    {"resume_id": "human_res_frontend_ts", "job_id": "human_job_07_java_spring", "graded_relevance": 0, "human_label": "No Fit", "target_score_0_1": 0.26},
+    {"resume_id": "human_res_frontend_ts", "job_id": "human_job_08_dotnet_csharp", "graded_relevance": 0, "human_label": "No Fit", "target_score_0_1": 0.20},
+    {"resume_id": "human_res_frontend_ts", "job_id": "human_job_09_icu_nurse", "graded_relevance": 0, "human_label": "No Fit", "target_score_0_1": 0.06},
+    {"resume_id": "human_res_frontend_ts", "job_id": "human_job_10_account_exec", "graded_relevance": 0, "human_label": "No Fit", "target_score_0_1": 0.14}
+  ]
+}

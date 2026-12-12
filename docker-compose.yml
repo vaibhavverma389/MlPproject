@@ -1,0 +1,51 @@
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: hirematch-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    container_name: hirematch-backend
+    restart: unless-stopped
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: development
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-local-dev-change-this-secret-key-min-32-chars}
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongodb:27017}
+      MONGODB_DB_NAME: ${MONGODB_DB_NAME:-hirematch_ai}
+      CORS_ORIGINS: http://localhost:5173,http://localhost:3000
+      MODEL_ARTIFACT_PATH: /app/artifacts/models/hirematch-minilm-v1
+      MODEL_ALLOW_BASE_FALLBACK: "true"
+      RETAIN_UPLOADED_FILES: "false"
+    volumes:
+      - ./artifacts:/app/artifacts
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    container_name: hirematch-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  mongo_data:

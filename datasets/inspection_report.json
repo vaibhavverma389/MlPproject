@@ -1,0 +1,168 @@
+{
+  "dataset_id": "0xnbk/resume-ats-score-v1-en",
+  "splits": {
+    "train": {
+      "num_rows": 5099,
+      "columns": {
+        "text": "str",
+        "ats_score": "float64",
+        "original_label": "str"
+      },
+      "null_counts": {
+        "text": 0,
+        "ats_score": 0,
+        "original_label": 0
+      },
+      "separator_counts": {
+        "SEP_whitespace": 5099
+      },
+      "multi_separator_rows": 0,
+      "empty_resume_count": 0,
+      "empty_job_count": 0,
+      "exact_text_duplicates": 0,
+      "pair_hash_duplicates": 0,
+      "unique_resumes": 735,
+      "unique_jobs": 310,
+      "pairs_per_resume": {
+        "min": 1,
+        "median": 4.0,
+        "mean": 6.94,
+        "max": 57,
+        "resumes_with_ge_5_jobs": 328,
+        "resumes_with_ge_10_jobs": 176
+      },
+      "pairs_per_job": {
+        "min": 1,
+        "median": 9.0,
+        "mean": 16.45,
+        "max": 98,
+        "jobs_with_ge_5_resumes": 230,
+        "jobs_with_ge_10_resumes": 154
+      },
+      "resume_char_len": {
+        "min": 21,
+        "median": 5128.0,
+        "max": 14972
+      },
+      "job_char_len": {
+        "min": 72,
+        "median": 2393.0,
+        "max": 11469
+      },
+      "ats_score_stats": {
+        "min": 19.16,
+        "p25": 24.7,
+        "median": 29.9,
+        "mean": 47.1875,
+        "p75": 59.8,
+        "max": 90.05,
+        "std": 24.9702
+      },
+      "label_distribution": {
+        "Good Fit": {
+          "count": 1261,
+          "score_min": 78.66,
+          "score_max": 90.05,
+          "score_mean": 84.8196
+        },
+        "No Fit": {
+          "count": 2565,
+          "score_min": 19.16,
+          "score_max": 30.26,
+          "score_mean": 24.8832
+        },
+        "Potential Fit": {
+          "count": 1273,
+          "score_min": 50.0,
+          "score_max": 60.36,
+          "score_mean": 54.8515
+        }
+      }
+    },
+    "validation": {
+      "num_rows": 1275,
+      "columns": {
+        "text": "str",
+        "ats_score": "float64",
+        "original_label": "str"
+      },
+      "null_counts": {
+        "text": 0,
+        "ats_score": 0,
+        "original_label": 0
+      },
+      "separator_counts": {
+        "SEP_whitespace": 1275
+      },
+      "multi_separator_rows": 0,
+      "empty_resume_count": 0,
+      "empty_job_count": 0,
+      "exact_text_duplicates": 0,
+      "pair_hash_duplicates": 0,
+      "unique_resumes": 467,
+      "unique_jobs": 264,
+      "pairs_per_resume": {
+        "min": 1,
+        "median": 2.0,
+        "mean": 2.73,
+        "max": 15,
+        "resumes_with_ge_5_jobs": 81,
+        "resumes_with_ge_10_jobs": 11
+      },
+      "pairs_per_job": {
+        "min": 1,
+        "median": 3.0,
+        "mean": 4.83,
+        "max": 26,
+        "jobs_with_ge_5_resumes": 105,
+        "jobs_with_ge_10_resumes": 33
+      },
+      "resume_char_len": {
+        "min": 1367,
+        "median": 5035.0,
+        "max": 14972
+      },
+      "job_char_len": {
+        "min": 72,
+        "median": 2382.0,
+        "max": 7655
+      },
+      "ats_score_stats": {
+        "min": 19.64,
+        "p25": 25.4,
+        "median": 29.9,
+        "mean": 47.4175,
+        "p75": 59.849999999999994,
+        "max": 89.9,
+        "std": 24.966
+      },
+      "label_distribution": {
+        "Good Fit": {
+          "count": 315,
+          "score_min": 79.85,
+          "score_max": 89.9,
+          "score_mean": 85.2119
+        },
+        "No Fit": {
+          "count": 641,
+          "score_min": 19.64,
+          "score_max": 29.9,
+          "score_mean": 25.2044
+        },
+        "Potential Fit": {
+          "count": 319,
+          "score_min": 50.0,
+          "score_max": 59.9,
+          "score_mean": 54.7322
+        }
+      }
+    }
+  },
+  "cross_split_leakage": {
+    "exact_pair_overlap_count": 0,
+    "resume_overlap_unique_count": 424,
+    "validation_rows_with_seen_resume": 1229,
+    "job_overlap_unique_count": 254,
+    "validation_rows_with_seen_job": 1263
+  }
+}
