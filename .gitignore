@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Large Datasets & Model Weights (kept out of Git)
+datasets/raw/
+datasets/processed/
+artifacts/models/
+artifacts/checkpoints/
+artifacts/tensorboard/
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.parquet
+*.csv
+!datasets/human_eval.csv
+!artifacts/evaluation/*.csv
+
+# Uploads & Runtime
+backend/uploads/
+uploads/
+logs/
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

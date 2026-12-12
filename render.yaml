@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: hirematch-ai-backend
+    runtime: docker
+    dockerfilePath: ./docker/backend.Dockerfile
+    dockerContext: .
+    plan: standard # Note: PyTorch + MiniLM inference needs ~1.0-1.5 GB RAM; Render 512MB free tier may OOM.
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB_NAME
+        value: hirematch_ai
+      - key: CORS_ORIGINS
+        sync: false
+      - key: MODEL_ALLOW_BASE_FALLBACK
+        value: "true"
+      - key: RETAIN_UPLOADED_FILES
+        value: "false"
