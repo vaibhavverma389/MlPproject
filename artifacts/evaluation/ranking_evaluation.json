@@ -1,0 +1,48 @@
+[
+  {
+    "model": "TF-IDF + Cosine Baseline",
+    "heldout_test_ranking": {
+      "applicable": true,
+      "group_by": "resume_hash",
+      "min_group_size": 10,
+      "total_groups": 101,
+      "num_valid_groups": 30,
+      "precision_at_5": 0.42,
+      "recall_at_10": 0.696741,
+      "ndcg_at_10": 0.64209
+    },
+    "human_eval_ranking": {
+      "applicable": true,
+      "group_by": "resume_hash",
+      "min_group_size": 10,
+      "total_groups": 2,
+      "num_valid_groups": 2,
+      "precision_at_5": 0.4,
+      "recall_at_10": 1.0,
+      "ndcg_at_10": 1.0
+    }
+  },
+  {
+    "model": "Pretrained all-MiniLM-L6-v2",
+    "heldout_test_ranking": {
+      "applicable": true,
+      "group_by": "resume_hash",
+      "min_group_size": 10,
+      "total_groups": 101,
+      "num_valid_groups": 30,
+      "precision_at_5": 0.446667,
+      "recall_at_10": 0.708077,
+      "ndcg_at_10": 0.631698
+    },
+    "human_eval_ranking": {
+      "applicable": true,
+      "group_by": "resume_hash",
+      "min_group_size": 10,
+      "total_groups": 2,
+      "num_valid_groups": 2,
+      "precision_at_5": 0.4,
+      "recall_at_10": 1.0,
+      "ndcg_at_10": 0.965613
+    }
+  }
+]

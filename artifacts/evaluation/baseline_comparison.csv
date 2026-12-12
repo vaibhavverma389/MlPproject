@@ -1,0 +1,3 @@
+model,num_test_pairs,mse,rmse,rmse_100_scale,mae,spearman,pearson,precision_at_5,recall_at_10,ndcg_at_10,valid_ranking_groups,total_latency_ms,latency_ms_per_pair,human_eval_spearman,human_eval_mse,human_eval_ndcg_at_10,human_eval_precision_at_5,human_eval_recall_at_10,human_eval_latency_ms
+TF-IDF + Cosine Baseline,941,0.242952,0.492902,49.2902,0.425547,0.13718,0.13535,0.42,0.696741,0.64209,30,1850.56,1.967,0.913469,0.103573,1.0,0.4,1.0,6.74
+Pretrained all-MiniLM-L6-v2,941,0.069624,0.263864,26.3864,0.216005,0.170211,0.186995,0.446667,0.708077,0.631698,30,81779.41,86.907,0.893569,0.027447,0.965613,0.4,1.0,2222.0

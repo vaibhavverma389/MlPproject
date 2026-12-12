@@ -1,0 +1,272 @@
+[
+  {
+    "model": "TF-IDF + Cosine Baseline",
+    "by_label_tier": {
+      "Good Fit": {
+        "count": 233,
+        "mean_target": 0.8488,
+        "mean_pred": 0.0455,
+        "mae": 0.8033
+      },
+      "No Fit": {
+        "count": 494,
+        "mean_target": 0.2509,
+        "mean_pred": 0.0373,
+        "mae": 0.2136
+      },
+      "Potential Fit": {
+        "count": 214,
+        "mean_target": 0.5494,
+        "mean_pred": 0.0459,
+        "mae": 0.5035
+      }
+    },
+    "worst_predictions": [
+      {
+        "original_label": "Good Fit",
+        "target_score": 0.897,
+        "pred_score": 0.0177,
+        "abs_error": 0.8793,
+        "failure_category": "possible_256_token_truncation_underestimate",
+        "resume_word_count": 889,
+        "job_word_count": 122,
+        "resume_excerpt": "SummarySenior software Engineer with 8 years programing experiences of Java, 8 years programing experience of C C and relational database technology in the global IT companies. Broad knowledge on J2EE server side develop",
+        "job_excerpt": "Job Description Job Title Salesforce Communication Cloud Business AnalystJob Type Full-timeJob Location Remote (Across USA) Business Requirements Experienced in Salesforce Industries Communications cloud.10 years in SFDC"
+      },
+      {
+        "original_label": "Good Fit",
+        "target_score": 0.893,
+        "pred_score": 0.0152,
+        "abs_error": 0.8778,
+        "failure_category": "possible_256_token_truncation_underestimate",
+        "resume_word_count": 237,
+        "job_word_count": 461,
+        "resume_excerpt": "Professional ProfileI am a hard worker and college student with years of experience in learning new skills and am always ready to advance my knowledge. ExperienceData Entry,01 2016toCurrentGuardian Pharmacy Menomonee Fal",
+        "job_excerpt": "Reviews, analyzes, and evaluates business systems and user needs. Formulates systems to parallel overall business strategies. Experienced with business process reengineering and identifying new applications of technology"
+      },
+      {
+        "original_label": "Good Fit",
+        "target_score": 0.889,
+        "pred_score": 0.0142,
+        "abs_error": 0.8748,
+        "failure_category": "possible_256_token_truncation_underestimate",
+        "resume_word_count": 591,
+        "job_word_count": 148,
+        "resume_excerpt": "SummaryDetail oriented and team focused epidemiologist with 8 years of experience working as an epidemiologist and statistician for public health agencies. SkillsStatistical Analysis and Coding SAS, R, SQL, EpiInfoData V",
+        "job_excerpt": "Hi, Hope you are doing great today. Please find the job description below. Let me know your job interest as soon as possible. I will highly appreciate it if you can refer somebody suitable for this position. Role Data En"
+      },
+      {
+        "original_label": "Good Fit",
+        "target_score": 0.893,
+        "pred_score": 0.0212,
+        "abs_error": 0.8718,
+        "failure_category": "possible_256_token_truncation_underestimate",
+        "resume_word_count": 889,
+        "job_word_count": 780,
+        "resume_excerpt": "SummarySenior software Engineer with 8 years programing experiences of Java, 8 years programing experience of C C and relational database technology in the global IT companies. Broad knowledge on J2EE server side develop",
+        "job_excerpt": "Calling all innovators find your future at Fiserv. Were Fiserv, a global leader in Fintech and payments, and we move money and information in a way that moves the world. We connect financial institutions, corporations, m"
+      },
+      {
+        "original_label": "Good Fit",
+        "target_score": 0.893,
+        "pred_score": 0.0215,
+        "abs_error": 0.8715,
+        "failure_category": "possible_256_token_truncation_underestimate",
+        "resume_word_count": 734,
+        "job_word_count": 199,
+        "resume_excerpt": "SummarySoftware engineer with 13 years programming experience working on mobile PC games, front- end, and back-end web app development.Loves providing input on product design with an eye toward useability and user experi",
+        "job_excerpt": "Lead Software Developer New York City - Hybrid 150,000 - 190,000 One of our key clients is building a platform for small businesses to connect, transact, and grow together. A simple, easy-to-use interface that will serve"
+      },
+      {
+        "original_label": "Good Fit",
+        "target_score": 0.897,
+        "pred_score": 0.0271,
+        "abs_error": 0.8699,
+        "failure_category": "possible_256_token_truncation_underestimate",
+        "resume_word_count": 708,
+        "job_word_count": 560,
+        "resume_excerpt": "Summary5 years of professional experience in Manual Testing and Automation Testing of web-based applications with the purpose of assuring that software meets the highest standards of quality. SkillsTesting Tools Selenium",
+        "job_excerpt": "Reality Labs at Meta is building products that make it easier for people to connect with the ones they love most, enjoy top-notch, wire-free VR, and push the future of computing platforms. We are a team of world-class ex"
+      },
+      {
+        "original_label": "Good Fit",
+        "target_score": 0.873,
+        "pred_score": 0.0059,
+        "abs_error": 0.8671,
+        "failure_category": "possible_256_token_truncation_underestimate",
+        "resume_word_count": 750,
+        "job_word_count": 80,
+        "resume_excerpt": "SUMMARYI am a full-stack developer with excellent communication and coordination skills and a passion for design. EXPERIENCESoftware Engineer,07 2014-CurrentThe Nielsen Company ,,Founding member of the Innovation Lab. Le",
+        "job_excerpt": "- Share resume to shan imrsoft.com Job Title JDE Business AnalystLocation REMOTE Mandatory Skills JDE World Homebuilder Job Description Extensive experience ( 10 years) in JDE World Homebuilder, Job Cost, and Procurement"
+      },
+      {
+        "original_label": "Good Fit",
+        "target_score": 0.876,
+        "pred_score": 0.0093,
+        "abs_error": 0.8667,
+        "failure_category": "possible_256_token_truncation_underestimate",
+        "resume_word_count": 657,
+        "job_word_count": 148,
+        "resume_excerpt": "Professional SummaryHighly motivated Sales Associate with extensive customer service and sales experience. Outgoing sales professional with track record of driving increased sales, improving buying experience and elevati",
+        "job_excerpt": "Hi, Hope you are doing great today. Please find the job description below. Let me know your job interest as soon as possible. I will highly appreciate it if you can refer somebody suitable for this position. Role Data En"
+      },
+      {
+        "original_label": "Good Fit",
+        "target_score": 0.897,
+        "pred_score": 0.0318,
+        "abs_error": 0.8652,
+        "failure_category": "possible_256_token_truncation_underestimate",
+        "resume_word_count": 722,
+        "job_word_count": 519,
+        "resume_excerpt": "SummaryCERTIFIED SOFTWARE DEVELOPMENT PROFESSIONAL Solutions-driven developer with a multi-year record of highly successful performance in application development, enhancement, and support. Well-versed in all phases of t",
+        "job_excerpt": "Purpose StatementThe Software Engineering Manager will be responsible for hiring and leading technical teams within our digital IT department. This leader should have a vision and technical understanding for modernizing "
+      },
+      {
+        "original_label": "Good Fit",
+        "target_score": 0.871,
+        "pred_score": 0.0061,
+        "abs_error": 0.8649,
+        "failure_category": "possible_256_token_truncation_underestimate",
+        "resume_word_count": 684,
+        "job_word_count": 109,
+        "resume_excerpt": "SummaryDedicated and focused Clerk who excels at prioritizing, completing multiple tasks simultaneously and following through to achieve project goals. Seeking a role of increased responsibility and authority. SkillsMicr",
+        "job_excerpt": "Experienced in Salesforce Industries Communications cloud.Certification a plus 10 years in SFDC 5 years of experience in Telecom domain solutioning for Quoteto Cash Architect software solutions using Vlocity, Omnistudio,"
+      }
+    ]
+  },
+  {
+    "model": "Pretrained all-MiniLM-L6-v2",
+    "by_label_tier": {
+      "Good Fit": {
+        "count": 233,
+        "mean_target": 0.8488,
+        "mean_pred": 0.4579,
+        "mae": 0.3909
+      },
+      "No Fit": {
+        "count": 494,
+        "mean_target": 0.2509,
+        "mean_pred": 0.4011,
+        "mae": 0.1671
+      },
+      "Potential Fit": {
+        "count": 214,
+        "mean_target": 0.5494,
+        "mean_pred": 0.4337,
+        "mae": 0.1386
+      }
+    },
+    "worst_predictions": [
+      {
+        "original_label": "Good Fit",
+        "target_score": 0.884,
+        "pred_score": 0.1186,
+        "abs_error": 0.7654,
+        "failure_category": "possible_256_token_truncation_underestimate",
+        "resume_word_count": 1340,
+        "job_word_count": 662,
+        "resume_excerpt": "EducationBachelor of Engineering Computer Science Information Technology,Expected in05 2011toSri Krishnadevaraya University-Kurnool, AndhraPradesh,GPA SkillsETL Tools DataStage ,Informatica Power Centre and SSIS Packages",
+        "job_excerpt": "Company Description NBC Sports Next is where sports and technology intersect. Were a subdivision of NBC Sports and home to all NBCUniversal digital applications in sports and technology within our three groups Youth Recr"
+      },
+      {
+        "original_label": "Good Fit",
+        "target_score": 0.885,
+        "pred_score": 0.1547,
+        "abs_error": 0.7303,
+        "failure_category": "possible_256_token_truncation_underestimate",
+        "resume_word_count": 750,
+        "job_word_count": 1023,
+        "resume_excerpt": "SUMMARYI am a full-stack developer with excellent communication and coordination skills and a passion for design. EXPERIENCESoftware Engineer,07 2014-CurrentThe Nielsen Company ,,Founding member of the Innovation Lab. Le",
+        "job_excerpt": "The position is described below. If you want to apply, click the Apply Now button at the top or bottom of this page. After you click Apply Now and complete your application, you ll be invited to create a profile, which w"
+      },
+      {
+        "original_label": "Good Fit",
+        "target_score": 0.873,
+        "pred_score": 0.1914,
+        "abs_error": 0.6816,
+        "failure_category": "possible_256_token_truncation_underestimate",
+        "resume_word_count": 750,
+        "job_word_count": 80,
+        "resume_excerpt": "SUMMARYI am a full-stack developer with excellent communication and coordination skills and a passion for design. EXPERIENCESoftware Engineer,07 2014-CurrentThe Nielsen Company ,,Founding member of the Innovation Lab. Le",
+        "job_excerpt": "- Share resume to shan imrsoft.com Job Title JDE Business AnalystLocation REMOTE Mandatory Skills JDE World Homebuilder Job Description Extensive experience ( 10 years) in JDE World Homebuilder, Job Cost, and Procurement"
+      },
+      {
+        "original_label": "Good Fit",
+        "target_score": 0.805,
+        "pred_score": 0.127,
+        "abs_error": 0.678,
+        "failure_category": "possible_256_token_truncation_underestimate",
+        "resume_word_count": 511,
+        "job_word_count": 662,
+        "resume_excerpt": "Career OverviewDedicated, personable, and motivated secretary customer service representative. My focus is to maintain customer satisfaction and contribute to company success. I have extensive work experience in a variet",
+        "job_excerpt": "Company Description NBC Sports Next is where sports and technology intersect. Were a subdivision of NBC Sports and home to all NBCUniversal digital applications in sports and technology within our three groups Youth Recr"
+      },
+      {
+        "original_label": "Good Fit",
+        "target_score": 0.852,
+        "pred_score": 0.1952,
+        "abs_error": 0.6568,
+        "failure_category": "possible_256_token_truncation_underestimate",
+        "resume_word_count": 790,
+        "job_word_count": 109,
+        "resume_excerpt": "Professional Summary5 years of experience on Database development and administration, knowledge of relational database on SQL Server particularly on SSMS, SSRS, SSIS, Transact-SQL and SQL Server Agent. Extensive exposure",
+        "job_excerpt": "Experienced in Salesforce Industries Communications cloud.Certification a plus 10 years in SFDC 5 years of experience in Telecom domain solutioning for Quoteto Cash Architect software solutions using Vlocity, Omnistudio,"
+      },
+      {
+        "original_label": "Good Fit",
+        "target_score": 0.899,
+        "pred_score": 0.2441,
+        "abs_error": 0.6549,
+        "failure_category": "possible_256_token_truncation_underestimate",
+        "resume_word_count": 591,
+        "job_word_count": 289,
+        "resume_excerpt": "SummaryDetail oriented and team focused epidemiologist with 8 years of experience working as an epidemiologist and statistician for public health agencies. SkillsStatistical Analysis and Coding SAS, R, SQL, EpiInfoData V",
+        "job_excerpt": "A Little About This Gig Agility Partners is seeking a qualified IT SystemBusiness Analyst to fill an open position for a Fortune 15 Healthcare company. This is an exciting opportunity to work for a growing, global compan"
+      },
+      {
+        "original_label": "Good Fit",
+        "target_score": 0.841,
+        "pred_score": 0.1863,
+        "abs_error": 0.6547,
+        "failure_category": "possible_256_token_truncation_underestimate",
+        "resume_word_count": 591,
+        "job_word_count": 1080,
+        "resume_excerpt": "SummaryDetail oriented and team focused epidemiologist with 8 years of experience working as an epidemiologist and statistician for public health agencies. SkillsStatistical Analysis and Coding SAS, R, SQL, EpiInfoData V",
+        "job_excerpt": "Your Journey at Crowe Starts Here At Crowe, you have the opportunity to deliver innovative solutions to todays complex business issues. Crowes accounting, consulting, and technology personnel are widely recognized for th"
+      },
+      {
+        "original_label": "Good Fit",
+        "target_score": 0.889,
+        "pred_score": 0.241,
+        "abs_error": 0.648,
+        "failure_category": "possible_256_token_truncation_underestimate",
+        "resume_word_count": 591,
+        "job_word_count": 148,
+        "resume_excerpt": "SummaryDetail oriented and team focused epidemiologist with 8 years of experience working as an epidemiologist and statistician for public health agencies. SkillsStatistical Analysis and Coding SAS, R, SQL, EpiInfoData V",
+        "job_excerpt": "Hi, Hope you are doing great today. Please find the job description below. Let me know your job interest as soon as possible. I will highly appreciate it if you can refer somebody suitable for this position. Role Data En"
+      },
+      {
+        "original_label": "Good Fit",
+        "target_score": 0.802,
+        "pred_score": 0.159,
+        "abs_error": 0.643,
+        "failure_category": "false_negative_terminology_mismatch_or_implicit_fit",
+        "resume_word_count": 237,
+        "job_word_count": 109,
+        "resume_excerpt": "Professional ProfileI am a hard worker and college student with years of experience in learning new skills and am always ready to advance my knowledge. ExperienceData Entry,01 2016toCurrentGuardian Pharmacy Menomonee Fal",
+        "job_excerpt": "Experienced in Salesforce Industries Communications cloud.Certification a plus 10 years in SFDC 5 years of experience in Telecom domain solutioning for Quoteto Cash Architect software solutions using Vlocity, Omnistudio,"
+      },
+      {
+        "original_label": "Good Fit",
+        "target_score": 0.871,
+        "pred_score": 0.2333,
+        "abs_error": 0.6377,
+        "failure_category": "possible_256_token_truncation_underestimate",
+        "resume_word_count": 684,
+        "job_word_count": 109,
+        "resume_excerpt": "SummaryDedicated and focused Clerk who excels at prioritizing, completing multiple tasks simultaneously and following through to achieve project goals. Seeking a role of increased responsibility and authority. SkillsMicr",
+        "job_excerpt": "Experienced in Salesforce Industries Communications cloud.Certification a plus 10 years in SFDC 5 years of experience in Telecom domain solutioning for Quoteto Cash Architect software solutions using Vlocity, Omnistudio,"
+      }
+    ]
+  }
+]

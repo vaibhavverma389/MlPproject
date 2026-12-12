@@ -1,0 +1,66 @@
+{
+  "dataset_version": "1.0.0-grouped-resume-split",
+  "finetuned_status": "pending_training",
+  "models": [
+    {
+      "model": "TF-IDF + Cosine Baseline",
+      "num_test_pairs": 941,
+      "mse": 0.242952,
+      "rmse": 0.492902,
+      "rmse_100_scale": 49.2902,
+      "mae": 0.425547,
+      "spearman": 0.13718,
+      "pearson": 0.13535,
+      "precision_at_5": 0.42,
+      "recall_at_10": 0.696741,
+      "ndcg_at_10": 0.64209,
+      "valid_ranking_groups": 30,
+      "total_latency_ms": 1850.56,
+      "latency_ms_per_pair": 1.967,
+      "human_eval_spearman": 0.913469,
+      "human_eval_mse": 0.103573,
+      "human_eval_ndcg_at_10": 1.0,
+      "human_eval_precision_at_5": 0.4,
+      "human_eval_recall_at_10": 1.0,
+      "human_eval_latency_ms": 6.74
+    },
+    {
+      "model": "Pretrained all-MiniLM-L6-v2",
+      "num_test_pairs": 941,
+      "mse": 0.069624,
+      "rmse": 0.263864,
+      "rmse_100_scale": 26.3864,
+      "mae": 0.216005,
+      "spearman": 0.170211,
+      "pearson": 0.186995,
+      "precision_at_5": 0.446667,
+      "recall_at_10": 0.708077,
+      "ndcg_at_10": 0.631698,
+      "valid_ranking_groups": 30,
+      "total_latency_ms": 81779.41,
+      "latency_ms_per_pair": 86.907,
+      "human_eval_spearman": 0.893569,
+      "human_eval_mse": 0.027447,
+      "human_eval_ndcg_at_10": 0.965613,
+      "human_eval_precision_at_5": 0.4,
+      "human_eval_recall_at_10": 1.0,
+      "human_eval_latency_ms": 2222.0
+    }
+  ],
+  "observations": [
+    "Zero-shot pretrained MiniLM outperforms TF-IDF on rank correlation (Spearman 0.1702 vs 0.1372).",
+    "Fine-tuned checkpoint is not yet present locally; run notebooks/hirematch_training.ipynb on Colab GPU or ml/training/train.py to generate artifacts/models/hirematch-minilm-v1."
+  ],
+  "limitations": [
+    "Sequence length limit: all-MiniLM-L6-v2 with max_seq_length=256 truncates long resumes (median ~5,000 chars ~750-1,000 words), losing tail skills/projects unless chunked.",
+    "Weak supervision: Training targets come from algorithmic 3-tier ATS scores (~25, ~55, ~85) rather than verified human recruiter outcomes.",
+    "Cosine similarity calibration: Semantic embedding similarity measures topical/skill overlap, NOT hiring probability or candidate seniority verification.",
+    "Job-pool overlap: While train/val/test splits have zero resume leakage, job postings overlap across candidate resumes in the source dataset."
+  ],
+  "artifacts": {
+    "csv": "artifacts/evaluation/baseline_comparison.csv",
+    "ranking_json": "artifacts/evaluation/ranking_evaluation.json",
+    "error_analysis_json": "artifacts/evaluation/error_analysis.json",
+    "comparison_plot": "artifacts/evaluation/baseline_comparison.png"
+  }
+}
