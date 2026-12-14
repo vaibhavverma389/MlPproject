@@ -422,7 +422,15 @@ class GeminiAIService:
             else f"My recent work focuses on {top_matched_str}."
         )
         link_line = f"\nLive project demo: {live_links[0]}" if live_links else ""
-        avail_line = f" I am available {availability}." if availability else ""
+        if availability:
+            if availability.lower() == "immediate":
+                avail_line = " I am available to start immediately."
+            elif availability.lower().startswith("available"):
+                avail_line = f" I am {availability[0].lower()}{availability[1:]}."
+            else:
+                avail_line = f" Availability: {availability}."
+        else:
+            avail_line = ""
         extra_note = f" Note: {additional_instructions.strip()}" if additional_instructions.strip() else ""
 
         contact_footer_parts = [cand_name]

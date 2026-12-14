@@ -383,12 +383,12 @@ def test_end_to_end_master_resume_studio_pdf_docx_and_email_safety(
     assert em_resp.status_code == 201, em_resp.text
     draft = em_resp.json()
     assert len(draft["subject_options"]) == 3
-    assert "Dear Hiring Team," in draft["variations"]["professional_detailed"]
+    assert "Dear Ananya Rao," in draft["variations"]["professional_detailed"]
     assert draft["status"] == "pending_approval"
     assert draft["outreach_messages"]["linkedin_connection_request"]
     assert draft["outreach_messages"]["whatsapp_message"]
 
-    # Create a second company's resume (Amazon) to test cross-company attachment block
+    # Create a second company's resume (Amazon) with no HR name to verify "Dear Hiring Team," fallback & cross-company attachment block
     amz_resume = studio_client.post(
         "/api/resumes/generate",
         headers=headers,
@@ -398,6 +398,12 @@ def test_end_to_end_master_resume_studio_pdf_docx_and_email_safety(
             "job_description": "Requirements: Python, FastAPI, Docker, MongoDB, REST APIs, distributed backend systems.",
         },
     ).json()
+    amz_email = studio_client.post(
+        "/api/emails/generate",
+        headers=headers,
+        json={"tailored_resume_id": amz_resume["id"]},
+    ).json()
+    assert "Dear Hiring Team," in amz_email["variations"]["professional_detailed"]
 
     # Must reject unapproved send
     no_approve = studio_client.post(

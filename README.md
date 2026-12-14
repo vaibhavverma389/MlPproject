@@ -105,8 +105,9 @@ python -m ml.evaluation.evaluate
 
 ### 4. Start Backend API
 ```bash
-uvicorn backend.app.main:app --reload --host 0.0.0.0 --port 8000
+python -m uvicorn backend.app.main:app --reload --host 0.0.0.0 --port 8000
 ```
+*(Windows PowerShell without activating `.venv`: `.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --reload --host 0.0.0.0 --port 8000`. Using `python -m uvicorn` avoids the Windows `uv` script trampoline error `uv trampoline failed to canonicalize script path`.)*
 Interactive OpenAPI docs: `http://localhost:8000/docs`
 
 ### 5. Start Frontend Dashboard
@@ -120,7 +121,7 @@ Open `http://localhost:5173`.
 ### 6. Run Automated Tests
 ```bash
 # Backend + ML unit, integration & E2E tests
-pytest -v tests/
+python -m pytest -v tests/
 
 # Frontend component tests & production build
 cd frontend
