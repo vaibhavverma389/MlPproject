@@ -81,7 +81,9 @@ Error analysis (`artifacts/evaluation/error_analysis.json`) reveals two real cau
 ### 1. Environment Configuration
 ```bash
 cp .env.example .env
-# Edit .env with your MONGODB_URI and a strong JWT_SECRET_KEY
+# Edit .env with your MONGODB_URI, a strong JWT_SECRET_KEY,
+# optional GEMINI_API_KEY (template+ML fallback activates automatically if unset),
+# and SMTP_* or GMAIL_* credentials for approval-gated email sending.
 ```
 
 ### 2. Python ML & Backend Setup
@@ -139,6 +141,21 @@ npm run build
 | **ML** | `POST /api/ml/analyze`, `POST /api/ml/batch-match`, `POST /api/ml/extract-skills`, `GET /api/ml/model-info` | Cosine similarity, multi-job ranking, explainable evidence |
 | **Analytics** | `GET /api/analytics/overview`, `GET /api/analytics/history`, `GET /api/analytics/skills`, `GET /api/analytics/training-metrics` | User metrics + real evaluation/training artifacts |
 | **Reports** | `GET /api/reports/{id}/pdf` | Downloadable ReportLab PDF analysis report |
+| **Master Profile** | `POST /api/profile/upload`, `GET /api/profile`, `PUT /api/profile` | Structured Master Resume upload, edit & verification (never overwritten) |
+| **JD Intelligence** | `POST /api/jobs/extract-metadata`, `POST /api/jobs/analyze`, `GET /api/jobs/analyses` | Gemini + Sentence-BERT JD analysis & project matching |
+| **Tailored Resumes** | `POST /api/resumes/generate`, `POST /api/resumes/regenerate-section`, `GET/PUT /api/resumes/{id}`, `GET /api/resumes/{id}/{pdf,docx,compare}` | Truthfulness-verified ATS single-column A4 PDF/DOCX tailoring & before/after comparison |
+| **HR Emails & Outreach** | `POST /api/emails/generate`, `POST /api/emails/{id}/regenerate`, `PUT /api/emails/{id}`, `POST /api/emails/{id}/approve-and-send` | Personalized HR emails, LinkedIn/WhatsApp outreach, and approval-locked sending |
+| **Application Tracker** | `GET /api/applications`, `PATCH /api/applications/{id}`, `DELETE /api/applications/{id}` | 8-KPI dashboard + searchable/filterable/paginated history |
+| **Bulk Processing** | `POST /api/bulk/process`, `GET /api/bulk/{id}/status`, `GET /api/bulk/{id}/download` | Independent CSV/Excel processing + company-wise ZIP export |
+
+---
+
+## 6B. AI Application Studio & Tailoring Safeguards
+
+- **Truthfulness & Grounding:** Generated tailored resumes pass through deterministic post-generation verification (`backend/app/services/truthfulness.py`) that preserves exact contact details and education dates, strips unverified technical skills, rejects unverified numeric metrics, and isolates academic projects from professional employment.
+- **Data Minimization & Prompt-Injection Defense:** Candidate contact details (email, phone, location, personal URLs) are stripped before calling external Gemini APIs (`backend/app/services/ai_service.py`) and re-hydrated locally. Uploaded resumes and JDs are wrapped as untrusted data delimiters.
+- **Approval-Gated Email Delivery:** Emails are always saved as `pending_approval` drafts first. Sending requires explicit `approved=true`, recipient validation, company-to-resume attachment matching, rate-limit enforcement, and duplicate-send prevention.
+- **ATS-Friendly Output:** Both PDF (ReportLab) and DOCX (`python-docx`) exports use single-column A4 layouts, white backgrounds, selectable text, clickable hyperlinks, and automatic `{Candidate}_{Company}_{Role}_Resume.{pdf,docx}` filenames across three templates (`classic_ats`, `modern_professional`, `minimal_technical`).
 
 ---
 

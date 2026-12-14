@@ -8,14 +8,21 @@ import { LandingPage } from "@/pages/LandingPage";
 import { LoginPage } from "@/pages/LoginPage";
 import { ScoreDisclaimerBanner } from "@/components/common/ScoreDisclaimerBanner";
 import { ModelPerformancePage } from "@/pages/ModelPerformancePage";
+import { MasterResumePage } from "@/pages/MasterResumePage";
+import { ApplicationStudioPage } from "@/pages/ApplicationStudioPage";
+import { ApplicationTrackerPage } from "@/pages/ApplicationTrackerPage";
 import { analyticsApi } from "@/services/api";
+import { applicationsApi, profileApi } from "@/services/studioApi";
+import { ToastProvider } from "@/hooks/useToast";
 
 function renderWithProviders(ui: React.ReactElement) {
   return render(
     <ThemeProvider>
-      <AuthProvider>
-        <MemoryRouter>{ui}</MemoryRouter>
-      </AuthProvider>
+      <ToastProvider>
+        <AuthProvider>
+          <MemoryRouter>{ui}</MemoryRouter>
+        </AuthProvider>
+      </ToastProvider>
     </ThemeProvider>
   );
 }
@@ -86,6 +93,81 @@ describe("HireMatch AI Frontend Components", () => {
     await waitFor(() => {
       expect(screen.getByText("TF-IDF + Cosine Baseline")).toBeInTheDocument();
       expect(screen.getByText(/No completed GPU fine-tuning runs recorded yet/i)).toBeInTheDocument();
+    });
+  });
+
+  it("renders Master Resume editor and Application Studio three-panel layout", async () => {
+    vi.spyOn(profileApi, "get").mockResolvedValue({
+      id: "mp1",
+      user_id: "u1",
+      exists: true,
+      full_name: "Vaibhav Verma",
+      email: "vaibhav@example.com",
+      mobile_number: "9876543210",
+      location: "Bengaluru",
+      linkedin_url: "https://linkedin.com/in/vaibhav",
+      github_url: "https://github.com/vaibhav",
+      portfolio_url: "",
+      professional_summary_base: "Backend & NLP engineer.",
+      availability: "Immediate",
+      candidate_level: "fresher",
+      education: [],
+      technical_skills: [{ id: "s1", name: "Python", category: "Languages", proficiency: "Expert", description: "APIs" }],
+      work_experience: [],
+      internships: [],
+      projects: [],
+      certifications: [],
+      achievements: [],
+      coding_profiles: [],
+      is_verified: true,
+      source_filename: "resume.pdf",
+      raw_resume_text: "",
+      verified_at: "2026-12-14T10:00:00Z",
+      created_at: "2026-12-14T10:00:00Z",
+      updated_at: "2026-12-14T10:00:00Z",
+    });
+
+    renderWithProviders(<MasterResumePage />);
+    await waitFor(() => {
+      expect(screen.getByText(/Master Resume Profile/i)).toBeInTheDocument();
+      expect(screen.getByDisplayValue("Vaibhav Verma")).toBeInTheDocument();
+    });
+
+    renderWithProviders(<ApplicationStudioPage />);
+    await waitFor(() => {
+      expect(screen.getByText(/AI Application Studio/i)).toBeInTheDocument();
+      expect(screen.getByText(/Tailored Resume Preview/i)).toBeInTheDocument();
+    });
+  });
+
+  it("renders Application Tracker with all 8 dashboard KPI cards", async () => {
+    vi.spyOn(applicationsApi, "list").mockResolvedValueOnce({
+      summary: {
+        total_jobs_analyzed: 5,
+        resumes_generated: 4,
+        emails_generated: 4,
+        pending_approval: 2,
+        applications_sent: 2,
+        interviews_scheduled: 1,
+        applications_rejected: 0,
+        offers_received: 1,
+      },
+      items: [],
+      total: 0,
+      page: 1,
+      page_size: 10,
+    });
+
+    renderWithProviders(<ApplicationTrackerPage />);
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: "Total Jobs Analyzed" })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Resumes Generated" })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Emails Generated" })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Pending Approval" })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Applications Sent" })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Interviews Scheduled" })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Applications Rejected" })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Offers Received" })).toBeInTheDocument();
     });
   });
 });
