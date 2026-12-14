@@ -79,6 +79,29 @@ class DatabaseManager:
         await self.db["model_versions"].create_index([("model_version", ASCENDING)], unique=True)
         await self.db["training_runs"].create_index([("run_id", ASCENDING)], unique=True)
 
+        # AI Application Studio & Tailoring collections
+        await self.db["master_profiles"].create_index([("user_id", ASCENDING)], unique=True)
+        await self.db["job_analyses"].create_index([("user_id", ASCENDING), ("created_at", DESCENDING)])
+        await self.db["job_analyses"].create_index([("id", ASCENDING), ("user_id", ASCENDING)])
+        await self.db["tailored_resumes"].create_index([("user_id", ASCENDING), ("created_at", DESCENDING)])
+        await self.db["tailored_resumes"].create_index([("id", ASCENDING), ("user_id", ASCENDING)])
+        await self.db["tailored_resumes"].create_index(
+            [("user_id", ASCENDING), ("company_key", ASCENDING), ("job_role_key", ASCENDING)]
+        )
+        await self.db["email_drafts"].create_index([("user_id", ASCENDING), ("created_at", DESCENDING)])
+        await self.db["email_drafts"].create_index([("id", ASCENDING), ("user_id", ASCENDING)])
+        await self.db["email_drafts"].create_index([("user_id", ASCENDING), ("tailored_resume_id", ASCENDING)])
+        await self.db["email_send_logs"].create_index([("user_id", ASCENDING), ("sent_at", DESCENDING)])
+        await self.db["email_send_logs"].create_index([("user_id", ASCENDING), ("dedupe_key", ASCENDING)])
+        await self.db["email_send_logs"].create_index([("email_draft_id", ASCENDING)])
+        await self.db["applications"].create_index([("user_id", ASCENDING), ("created_at", DESCENDING)])
+        await self.db["applications"].create_index([("user_id", ASCENDING), ("application_status", ASCENDING)])
+        await self.db["applications"].create_index([("id", ASCENDING), ("user_id", ASCENDING)])
+        await self.db["bulk_jobs"].create_index([("user_id", ASCENDING), ("created_at", DESCENDING)])
+        await self.db["bulk_jobs"].create_index([("id", ASCENDING), ("user_id", ASCENDING)])
+        await self.db["ai_usage_logs"].create_index([("user_id", ASCENDING), ("created_at", DESCENDING)])
+        await self.db["email_settings"].create_index([("user_id", ASCENDING)], unique=True)
+
     async def sync_ml_artifacts(self, settings: Settings) -> None:
         """Persist real evaluation and training run metadata from artifact files into MongoDB."""
         if self.db is None:

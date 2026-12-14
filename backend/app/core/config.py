@@ -50,6 +50,36 @@ class Settings(BaseSettings):
     upload_storage_dir: str = str(PROJECT_ROOT / "backend" / "uploads")
     retain_uploaded_files: bool = False
 
+    # Gemini AI Configuration (Backend-only)
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-2.5-flash"
+    gemini_timeout_seconds: float = 45.0
+    gemini_max_retries: int = 3
+    gemini_rate_limit_rpm: int = 30
+
+    # Email Delivery Configuration (SMTP or Gmail OAuth2)
+    email_credential_encryption_key: str = ""
+    email_provider: str = "smtp"
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_username: str = ""
+    smtp_password: str = ""
+    smtp_use_tls: bool = True
+    smtp_use_ssl: bool = False
+    smtp_from_email: str = ""
+    smtp_from_name: str = "HireMatch AI Candidate"
+
+    gmail_client_id: str = ""
+    gmail_client_secret: str = ""
+    gmail_refresh_token: str = ""
+    gmail_sender_email: str = ""
+
+    email_rate_limit_per_minute: int = 5
+    email_daily_limit: int = 40
+    email_duplicate_window_hours: int = 168
+
+    bulk_max_rows: int = 50
+
     @property
     def cors_origin_list(self) -> List[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
