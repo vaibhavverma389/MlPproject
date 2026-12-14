@@ -3,7 +3,9 @@ import { Link } from "react-router-dom";
 import { Briefcase, Cpu, Download, FileText, Sparkles } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { analyticsApi, getErrorMessage, reportsApi } from "@/services/api";
+import { applicationsApi } from "@/services/studioApi";
 import type { AnalyticsOverview } from "@/types/api";
+import type { ApplicationSummaryCards } from "@/types/studio";
 import { formatDateTime } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -15,13 +17,19 @@ import { ScoreDisclaimerBanner } from "@/components/common/ScoreDisclaimerBanner
 
 export function DashboardOverviewPage() {
   const [data, setData] = useState<AnalyticsOverview | null>(null);
+  const [appSummary, setAppSummary] = useState<ApplicationSummaryCards | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    analyticsApi
-      .overview()
-      .then(setData)
+    Promise.all([
+      analyticsApi.overview(),
+      applicationsApi.list({ page_size: 1 }).catch(() => null),
+    ])
+      .then(([overviewRes, appsRes]) => {
+        setData(overviewRes);
+        if (appsRes) setAppSummary(appsRes.summary);
+      })
       .catch((err) => setError(getErrorMessage(err, "Failed to load dashboard overview.")))
       .finally(() => setLoading(false));
   }, []);
@@ -67,18 +75,66 @@ export function DashboardOverviewPage() {
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" asChild>
-            <Link to="/resumes">Upload Resume</Link>
+            <Link to="/master-resume">Master Resume</Link>
+          </Button>
+          <Button variant="outline" asChild>
+            <Link to="/analyze">Job Matcher</Link>
           </Button>
           <Button asChild>
-            <Link to="/analyze">
+            <Link to="/studio">
               <Sparkles className="h-4 w-4" />
-              New Analysis
+              AI Application Studio
             </Link>
           </Button>
         </div>
       </div>
 
       <ScoreDisclaimerBanner />
+
+      {appSummary && (
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <Card>
+            <CardHeader className="pb-1.5">
+              <CardTitle className="text-xs font-medium text-muted-foreground">Total Jobs Analyzed</CardTitle>
+            </CardHeader>
+            <CardContent className="flex items-baseline justify-between">
+              <span className="text-2xl font-bold">{appSummary.total_jobs_analyzed}</span>
+              <span className="text-xs text-muted-foreground">{appSummary.resumes_generated} tailored resumes</span>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader className="pb-1.5">
+              <CardTitle className="text-xs font-medium text-muted-foreground">Emails &amp; Approvals</CardTitle>
+            </CardHeader>
+            <CardContent className="flex items-baseline justify-between">
+              <span className="text-2xl font-bold">{appSummary.emails_generated}</span>
+              <span className="text-xs text-amber-600 dark:text-amber-400">
+                {appSummary.pending_approval} pending approval
+              </span>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader className="pb-1.5">
+              <CardTitle className="text-xs font-medium text-muted-foreground">Applications Sent</CardTitle>
+            </CardHeader>
+            <CardContent className="flex items-baseline justify-between">
+              <span className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">
+                {appSummary.applications_sent}
+              </span>
+              <span className="text-xs text-muted-foreground">{appSummary.interviews_scheduled} interviews</span>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader className="pb-1.5">
+              <CardTitle className="text-xs font-medium text-muted-foreground">Outcomes</CardTitle>
+            </CardHeader>
+            <CardContent className="flex items-baseline justify-between">
+              <span className="text-2xl font-bold">{appSummary.offers_received} offers</span>
+              <span className="text-xs text-muted-foreground">{appSummary.applications_rejected} rejected</span>
+            </CardContent>
+          </Card>
+        </div>
+      )}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
