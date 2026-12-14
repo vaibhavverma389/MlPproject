@@ -10,9 +10,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from backend.app.api.analytics import router as analytics_router
+from backend.app.api.applications import router as applications_router
 from backend.app.api.auth import router as auth_router
+from backend.app.api.bulk import router as bulk_router
+from backend.app.api.emails import router as emails_router
 from backend.app.api.jobs import router as jobs_router
 from backend.app.api.ml_routes import router as ml_router
+from backend.app.api.profile import router as profile_router
 from backend.app.api.reports import router as reports_router
 from backend.app.api.resumes import router as resumes_router
 from backend.app.api.system import router as system_router
@@ -69,9 +73,13 @@ def create_app() -> FastAPI:
 
     app.include_router(system_router)
     app.include_router(auth_router, prefix=settings.api_v1_prefix)
+    app.include_router(profile_router, prefix=settings.api_v1_prefix)
     app.include_router(resumes_router, prefix=settings.api_v1_prefix)
     app.include_router(jobs_router, prefix=settings.api_v1_prefix)
     app.include_router(ml_router, prefix=settings.api_v1_prefix)
+    app.include_router(emails_router, prefix=settings.api_v1_prefix)
+    app.include_router(applications_router, prefix=settings.api_v1_prefix)
+    app.include_router(bulk_router, prefix=settings.api_v1_prefix)
     app.include_router(analytics_router, prefix=settings.api_v1_prefix)
     app.include_router(reports_router, prefix=settings.api_v1_prefix)
 
