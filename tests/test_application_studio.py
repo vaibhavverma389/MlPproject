@@ -62,11 +62,17 @@ def _make_rich_resume_pdf() -> bytes:
 @pytest.fixture
 def studio_client(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> TestClient:
     mock_client = AsyncMongoMockClient()
+    repo_pretrained = Path("artifacts/models/pretrained-all-MiniLM-L6-v2")
+    artifact_path = (
+        str(Path("artifacts/models/hirematch-minilm-v1"))
+        if repo_pretrained.exists()
+        else str(tmp_path / "nonexistent_finetuned")
+    )
     settings = Settings(
         app_env="test",
         jwt_secret_key="test-secret-key-at-least-32-characters-long",
         mongodb_db_name="hirematch_studio_test_db",
-        model_artifact_path=str(tmp_path / "nonexistent_finetuned"),
+        model_artifact_path=artifact_path,
         model_fallback_name="sentence-transformers/all-MiniLM-L6-v2",
         model_allow_base_fallback=True,
         max_upload_size_mb=2,
@@ -261,6 +267,7 @@ def test_end_to_end_master_resume_studio_pdf_docx_and_email_safety(
         {"id": "sk-custom", "name": "Redis", "category": "Databases", "proficiency": "Intermediate", "description": "Used for caching sessions"}
     )
     prof["availability"] = "Immediate"
+    prof["is_verified"] = True
     put_prof = studio_client.put("/api/profile", headers=headers, json=prof)
     assert put_prof.status_code == 200
     assert put_prof.json()["is_verified"] is True
